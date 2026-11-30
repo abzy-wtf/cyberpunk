@@ -470,14 +470,17 @@
         document.querySelectorAll('.dl-count').forEach(el => {
           const baseTag = el.getAttribute('data-tag');
           if (!baseTag) return;
-          let total = 0;
+          const uniqueAssets = {};
           let matched = false;
           for (const [tagName, assetsMap] of Object.entries(byTag)) {
             if (tagMatches(tagName, baseTag)) {
               matched = true;
-              for (const cnt of Object.values(assetsMap)) total += (Number(cnt) || 0);
+              for (const [assetId, cnt] of Object.entries(assetsMap)) {
+                uniqueAssets[assetId] = Math.max(uniqueAssets[assetId] || 0, Number(cnt) || 0);
+              }
             }
           }
+          const total = Object.values(uniqueAssets).reduce((sum, n) => sum + n, 0);
           if (matched) el.textContent = `${total.toLocaleString()} ${total === 1 ? 'download' : 'downloads'}`;
         });
         if (liveReleases.length > 0) {
