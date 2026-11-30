@@ -12,7 +12,7 @@
       "Zero-dependency Windows .exe"
     ],
     "requirements": [],
-    "download_url": "",
+    "download_url": "https://github.com/abzy-wtf/cyberpunk/releases/tag/TheFixer",
     "release_tag": "v1.0.0",
     "seo_title": "",
     "install_notes": "",
@@ -33,7 +33,7 @@
       "redscript",
       "TweakXL"
     ],
-    "download_url": "",
+    "download_url": "https://github.com/abzy-wtf/cyberpunk/releases/tag",
     "release_tag": "v2.0.0",
     "seo_title": "",
     "install_notes": "",
@@ -53,7 +53,7 @@
     "requirements": [
       "redscript"
     ],
-    "download_url": "",
+    "download_url": "https://github.com/abzy-wtf/cyberpunk/releases/tag",
     "release_tag": "v1.0.0",
     "seo_title": "",
     "install_notes": "",
@@ -76,7 +76,7 @@
     "requirements": [
       "redscript"
     ],
-    "download_url": "",
+    "download_url": "https://github.com/abzy-wtf/cyberpunk/releases/tag",
     "release_tag": "v1.0.0",
     "seo_title": "",
     "install_notes": "",
@@ -96,7 +96,7 @@
     "requirements": [
       "redscript"
     ],
-    "download_url": "",
+    "download_url": "https://github.com/abzy-wtf/cyberpunk/releases/tag",
     "release_tag": "v1.0.0",
     "seo_title": "",
     "install_notes": "",
