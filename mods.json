@@ -12,8 +12,8 @@
       "Zero-dependency Windows .exe"
     ],
     "requirements": [],
-    "download_url": "https://github.com/abzy-wtf/cyberpunk/releases/tag/TheFixer",
-    "release_tag": "v1.0.0",
+    "download_url": "",
+    "release_tag": "TheFixer",
     "seo_title": "",
     "install_notes": "",
     "faq": []
@@ -33,8 +33,8 @@
       "redscript",
       "TweakXL"
     ],
-    "download_url": "https://github.com/abzy-wtf/cyberpunk/releases/tag",
-    "release_tag": "v2.0.0",
+    "download_url": "",
+    "release_tag": "NCTE",
     "seo_title": "",
     "install_notes": "",
     "faq": []
@@ -53,8 +53,8 @@
     "requirements": [
       "redscript"
     ],
-    "download_url": "https://github.com/abzy-wtf/cyberpunk/releases/tag",
-    "release_tag": "v1.0.0",
+    "download_url": "",
+    "release_tag": "SmartAutomatic",
     "seo_title": "",
     "install_notes": "",
     "faq": []
@@ -76,8 +76,8 @@
     "requirements": [
       "redscript"
     ],
-    "download_url": "https://github.com/abzy-wtf/cyberpunk/releases/tag",
-    "release_tag": "v1.0.0",
+    "download_url": "",
+    "release_tag": "NightCityContext",
     "seo_title": "",
     "install_notes": "",
     "faq": []
@@ -96,8 +96,8 @@
     "requirements": [
       "redscript"
     ],
-    "download_url": "https://github.com/abzy-wtf/cyberpunk/releases/tag",
-    "release_tag": "v1.0.0",
+    "download_url": "",
+    "release_tag": "GoToBedV",
     "seo_title": "",
     "install_notes": "",
     "faq": []
