@@ -288,7 +288,7 @@
     <h1>Night City Context</h1>
     <p class="tagline">Dependency-free Redscript immersion signal bus uniting DistrictHeat, PlayerReputation, AppearancePrestige, PhysicalCondition, and FinancialRisk.</p>
     <div class="card-actions">
-      <a class="dl-btn" href="https://github.com/abzy-wtf/cyberpunk/releases/tag/NightCityContext" target="_blank" rel="noopener">Download Release</a>
+      <a class="dl-btn" href="https://github.com/abzy-wtf/cyberpunk/releases/tag/NightCityContext" data-tag="NightCityContext" target="_blank" rel="noopener">Download Release</a>
       <span class="dl-count" data-tag="NightCityContext"></span>
     </div>
   </header>
@@ -334,20 +334,74 @@
       const user = "abzy-wtf";
       const repo = "cyberpunk";
       if (!user || !repo) return;
+      function tagMatches(releaseTag, baseTag) {
+        const r = String(releaseTag || '').toLowerCase();
+        const b = String(baseTag || '').toLowerCase();
+        if (!r || !b) return false;
+        if (r === b) return true;
+        if (!r.startsWith(b)) return false;
+        const next = r.charAt(b.length);
+        return next === '-' || next === '_' || next === '/' || next === '.' || next === ' ';
+      }
       try {
-        const res = await fetch(`https://api.github.com/repos/${user}/${repo}/releases`);
-        if (!res.ok) return;
-        const releases = await res.json();
-        const counts = {};
-        for (const r of releases) {
-          let total = 0;
-          for (const a of (r.assets || [])) total += (a.download_count || 0);
-          counts[r.tag_name] = total;
+        const [histRes, apiRes] = await Promise.all([
+          fetch("../downloads.json", { cache: 'no-cache' }).catch(() => null),
+          fetch(`https://api.github.com/repos/${user}/${repo}/releases?per_page=100`).catch(() => null),
+        ]);
+        const byTag = {};
+        if (histRes && histRes.ok) {
+          try {
+            const hist = await histRes.json();
+            const rels = (hist && hist.releases) ? hist.releases : {};
+            for (const [tagName, assetsMap] of Object.entries(rels)) {
+              if (!assetsMap || typeof assetsMap !== 'object') continue;
+              byTag[tagName] = byTag[tagName] || {};
+              for (const [assetId, cnt] of Object.entries(assetsMap)) {
+                byTag[tagName][assetId] = Math.max(byTag[tagName][assetId] || 0, Number(cnt) || 0);
+              }
+            }
+          } catch (_) {}
+        }
+        const liveReleases = [];
+        if (apiRes && apiRes.ok) {
+          try {
+            const releases = await apiRes.json();
+            if (Array.isArray(releases)) {
+              for (const r of releases) {
+                if (!r || r.draft) continue;
+                liveReleases.push(r);
+                const tagName = r.tag_name;
+                if (!tagName) continue;
+                byTag[tagName] = byTag[tagName] || {};
+                for (const a of (r.assets || [])) {
+                  const id = String(a.id);
+                  byTag[tagName][id] = Math.max(byTag[tagName][id] || 0, Number(a.download_count) || 0);
+                }
+              }
+            }
+          } catch (_) {}
         }
         document.querySelectorAll('.dl-count').forEach(el => {
-          const tag = el.getAttribute('data-tag');
-          if (tag && counts[tag] !== undefined) el.textContent = `${counts[tag]} downloads`;
+          const baseTag = el.getAttribute('data-tag');
+          if (!baseTag) return;
+          let total = 0;
+          let matched = false;
+          for (const [tagName, assetsMap] of Object.entries(byTag)) {
+            if (tagMatches(tagName, baseTag)) {
+              matched = true;
+              for (const cnt of Object.values(assetsMap)) total += (Number(cnt) || 0);
+            }
+          }
+          if (matched) el.textContent = `${total.toLocaleString()} ${total === 1 ? 'download' : 'downloads'}`;
         });
+        if (liveReleases.length > 0) {
+          document.querySelectorAll('.dl-btn[data-tag]').forEach(el => {
+            const baseTag = el.getAttribute('data-tag');
+            if (!baseTag) return;
+            const newest = liveReleases.find(r => tagMatches(r.tag_name, baseTag));
+            if (newest && newest.html_url) el.href = newest.html_url;
+          });
+        }
       } catch (_) {}
     })();
   </script>

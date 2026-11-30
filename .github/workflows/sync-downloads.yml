@@ -1,0 +1,97 @@
+name: Sync Release Download Counts
+
+on:
+  release:
+    types: [published, edited, deleted, released, prereleased]
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Merge live release download counts into downloads.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const path = 'downloads.json';
+
+          async function main() {
+            let prev = { updated_at: '', releases: {} };
+            if (fs.existsSync(path)) {
+              try {
+                const parsed = JSON.parse(fs.readFileSync(path, 'utf8'));
+                if (parsed && typeof parsed.releases === 'object') {
+                  prev = parsed;
+                }
+              } catch (_) {}
+            }
+
+            const nextReleases = JSON.parse(JSON.stringify(prev.releases || {}));
+            let page = 1;
+            while (true) {
+              const res = await fetch(`https://api.github.com/repos/${process.env.REPO}/releases?per_page=100&page=${page}`, {
+                headers: {
+                  'Authorization': `Bearer ${process.env.GH_TOKEN}`,
+                  'Accept': 'application/vnd.github+json',
+                  'User-Agent': 'sync-downloads-action',
+                },
+              });
+              if (!res.ok) throw new Error(`GitHub API error: ${res.status}`);
+              const list = await res.json();
+              if (!Array.isArray(list) || list.length === 0) break;
+
+              for (const r of list) {
+                if (!r || r.draft || !r.tag_name) continue;
+                nextReleases[r.tag_name] = nextReleases[r.tag_name] || {};
+                for (const a of (r.assets || [])) {
+                  const id = String(a.id);
+                  const cnt = Number(a.download_count) || 0;
+                  const old = Number(nextReleases[r.tag_name][id]) || 0;
+                  nextReleases[r.tag_name][id] = Math.max(old, cnt);
+                }
+              }
+              if (list.length < 100) break;
+              page += 1;
+            }
+
+            if (JSON.stringify(prev.releases || {}) === JSON.stringify(nextReleases)) {
+              console.log('No download count changes.');
+              return;
+            }
+
+            const out = {
+              updated_at: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+              releases: nextReleases,
+            };
+            fs.writeFileSync(path, JSON.stringify(out, null, 2) + '\n');
+            console.log('Updated downloads.json.');
+          }
+
+          main().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet downloads.json 2>/dev/null && git ls-files --error-unmatch downloads.json >/dev/null 2>&1; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads.json
+          git commit -m "chore: sync release download counts [skip ci]"
+          git push
