@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyberpunk 2077 Mods &amp; Tools | abzy-wtf</title>
+  <meta name="description" content="Independent Cyberpunk 2077 mods, frameworks, and modding tools by abzy-wtf — hosted directly on GitHub." />
+  <link rel="canonical" href="https://abzy-wtf.github.io/cyberpunk/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cyberpunk 2077 Mods &amp; Tools | abzy-wtf" />
+  <meta property="og:description" content="Independent Cyberpunk 2077 mods, frameworks, and modding tools by abzy-wtf — hosted directly on GitHub." />
+  <meta property="og:url" content="https://abzy-wtf.github.io/cyberpunk/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Cyberpunk 2077 Mods &amp; Tools | abzy-wtf" />
+  <meta name="twitter:description" content="Independent Cyberpunk 2077 mods, frameworks, and modding tools by abzy-wtf — hosted directly on GitHub." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "author": {
+        "@type": "Person",
+        "name": "abzy-wtf"
+      },
+      "description": "Independent Cyberpunk 2077 mods, frameworks, and modding tools by abzy-wtf — hosted directly on GitHub.",
+      "name": "Cyberpunk 2077 Mods & Tools",
+      "url": "https://abzy-wtf.github.io/cyberpunk/"
+    },
+    {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "description": "Standalone Cyberpunk 2077 TweakXL, Redscript, and CET/Lua conflict auditor, Patch Forge, and FOMOD packager.",
+          "name": "The Fixer",
+          "position": 1,
+          "url": "https://abzy-wtf.github.io/cyberpunk/the-fixer/"
+        },
+        {
+          "@type": "ListItem",
+          "description": "Dynamic socioeconomic overhaul with Social Credit pricing, faction hostility markups, and optional Hardcore cyberware stress.",
+          "name": "Night City's True Economy (NCTE)",
+          "position": 2,
+          "url": "https://abzy-wtf.github.io/cyberpunk/ncte/"
+        },
+        {
+          "@type": "ListItem",
+          "description": "Universal automatic transmission controller with true brake-hold at 0 km/h, hill auto-hold, and neutral clutch-kick fix.",
+          "name": "Smart Automatic",
+          "position": 3,
+          "url": "https://abzy-wtf.github.io/cyberpunk/smart-automatic/"
+        },
+        {
+          "@type": "ListItem",
+          "description": "Dependency-free Redscript immersion signal bus uniting DistrictHeat, PlayerReputation, AppearancePrestige, PhysicalCondition, and FinancialRisk.",
+          "name": "Night City Context",
+          "position": 4,
+          "url": "https://abzy-wtf.github.io/cyberpunk/night-city-context/"
+        },
+        {
+          "@type": "ListItem",
+          "description": "Lightweight Redscript sleep reminder with native side-feed notifications and 19-language support.",
+          "name": "Go to Bed, V",
+          "position": 5,
+          "url": "https://abzy-wtf.github.io/cyberpunk/go-to-bed-v/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --panel: #160b0f;
+      --panel-2: #1f0e14;
+      --border: rgba(243, 61, 75, 0.36);
+      --red: #f33d4b;
+      --yellow: #fcee0a;
+      --cyan: #4df3ff;
+      --text: #f2e8eb;
+      --muted: #a49399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Rajdhani", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(243, 61, 75, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 90%, rgba(77, 243, 255, 0.08), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    a { color: var(--cyan); }
+    header {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 34px 24px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .nav-row a { text-decoration: none; color: var(--muted); }
+    .nav-row a:hover { color: var(--cyan); }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      color: var(--cyan);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid rgba(77, 243, 255, 0.4);
+      background: rgba(77, 243, 255, 0.08);
+      padding: 2px 9px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-family: "Orbitron", system-ui, sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--yellow);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .tagline { color: var(--muted); max-width: 740px; margin: 0 0 18px; font-size: 17px; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      cursor: pointer;
+      font-family: "Rajdhani", sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .pill:hover { color: var(--text); border-color: var(--cyan); }
+    .pill.active { background: rgba(77, 243, 255, 0.12); color: var(--cyan); border-color: var(--cyan); }
+    input[type="search"] {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      min-width: 250px;
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+    main { max-width: 1140px; margin: 0 auto; padding: 28px 24px 64px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+    }
+    .mod-card {
+      background: linear-gradient(160deg, var(--panel-2) 0%, var(--panel) 100%);
+      border: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .mod-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .cat-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      background: rgba(77, 243, 255, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(77, 243, 255, 0.35);
+      text-transform: uppercase;
+    }
+    .ver-badge { font-family: var(--mono); font-size: 12px; color: var(--yellow); }
+    .mod-card h2 { margin: 0; font-size: 22px; font-weight: 600; }
+    .mod-card h2 a { color: #ffffff; text-decoration: none; }
+    .mod-card h2 a:hover { color: var(--yellow); }
+    .summary { margin: 0; color: var(--muted); font-size: 15px; }
+    .features { margin: 0; padding-left: 18px; font-size: 14px; color: #dfd4d7; }
+    .reqs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+    .req-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .card-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 8px; }
+    .dl-btn {
+      background: var(--red);
+      color: #090608;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+    }
+    .dl-btn:hover { background: var(--yellow); }
+    .detail-btn {
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 7px 10px;
+      border: 1px solid rgba(77, 243, 255, 0.35);
+    }
+    .detail-btn:hover { background: rgba(77, 243, 255, 0.1); }
+    .dl-count { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: auto; }
+    .section-box {
+      margin-top: 28px;
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+    }
+    .section-box h2, .section-box h3 {
+      margin-top: 0;
+      font-family: "Orbitron", system-ui, sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+    .faq-item { border-top: 1px solid rgba(243, 61, 75, 0.18); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: none; }
+    .faq-q { font-weight: 600; color: #ffffff; margin-bottom: 4px; }
+    .faq-a { color: var(--muted); margin: 0; }
+    .cross-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    footer {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-row">
+      <span><a href="/">abzy-wtf</a> / cyberpunk</span>
+      <a href="https://github.com/abzy-wtf" target="_blank" rel="noopener">GitHub &nearr;</a>
+    </div>
+    <div class="eyebrow">Independent Cyberpunk 2077 Releases // abzy-wtf</div>
+    <h1>Cyberpunk 2077 Mods &amp; Tools</h1>
+    <p class="tagline">Independent Cyberpunk 2077 mods, frameworks, and modding tools by abzy-wtf — hosted directly on GitHub.</p>
+    <div class="toolbar">
+      <div class="pills">
+        <button class="pill active" type="button" data-cat="all" onclick="setCat(this)">All</button>
+        <button class="pill" type="button" data-cat="economy" onclick="setCat(this)">Economy</button>
+        <button class="pill" type="button" data-cat="framework" onclick="setCat(this)">Framework</button>
+        <button class="pill" type="button" data-cat="immersion" onclick="setCat(this)">Immersion</button>
+        <button class="pill" type="button" data-cat="tool" onclick="setCat(this)">Tool</button>
+        <button class="pill" type="button" data-cat="vehicles" onclick="setCat(this)">Vehicles</button>
+      </div>
+      <input type="search" id="searchBox" placeholder="Filter mods by name, tag, or feature..." oninput="filterMods()" />
+    </div>
+  </header>
+  <main>
+    <section class="grid" id="modGrid">
+      
+      <article class="mod-card" data-category="tool" data-search="the fixer tool standalone cyberpunk 2077 tweakxl, redscript, and cet/lua conflict auditor, patch forge, and fomod packager. tweakxl $instances &amp; flat overwrite auditor redscript @replacemethod / @wrapmethod / @if guard checker cet / lua override &amp; setflat cross-layer detector zero-dependency windows .exe">
+        <div class="card-top">
+          <span class="cat-pill">Tool</span>
+          <span class="ver-badge">v1.0.0</span>
+        </div>
+        <h2><a href="./the-fixer/">The Fixer</a></h2>
+        <p class="summary">Standalone Cyberpunk 2077 TweakXL, Redscript, and CET/Lua conflict auditor, Patch Forge, and FOMOD packager.</p>
+        <ul class="features">
+          <li>TweakXL $instances &amp; flat overwrite auditor</li>
+            <li>Redscript @replaceMethod / @wrapMethod / @if guard checker</li>
+            <li>CET / Lua Override &amp; SetFlat cross-layer detector</li>
+            <li>Zero-dependency Windows .exe</li>
+        </ul>
+        <div class="reqs"></div>
+        <div class="card-actions">
+          <a class="dl-btn" href="https://github.com/abzy-wtf/cyberpunk/releases/latest" target="_blank" rel="noopener">Download Release</a>
+          <a class="detail-btn" href="./the-fixer/">Details &amp; Install &rarr;</a>
+          <span class="dl-count" data-tag="v1.0.0"></span>
+        </div>
+      </article>
+      <article class="mod-card" data-category="economy" data-search="night city&#39;s true economy (ncte) economy dynamic socioeconomic overhaul with social credit pricing, faction hostility markups, and optional hardcore cyberware stress. social credit tiers (0.5x to 3.0x) brand &amp; vehicle prestige optional hardcore stress &amp; impact">
+        <div class="card-top">
+          <span class="cat-pill">Economy</span>
+          <span class="ver-badge">v2.0.0</span>
+        </div>
+        <h2><a href="./ncte/">Night City&#39;s True Economy (NCTE)</a></h2>
+        <p class="summary">Dynamic socioeconomic overhaul with Social Credit pricing, faction hostility markups, and optional Hardcore cyberware stress.</p>
+        <ul class="features">
+          <li>Social Credit Tiers (0.5x to 3.0x)</li>
+            <li>Brand &amp; Vehicle Prestige</li>
+            <li>Optional Hardcore Stress &amp; Impact</li>
+        </ul>
+        <div class="reqs"><span class="req-pill">redscript</span> <span class="req-pill">TweakXL</span></div>
+        <div class="card-actions">
+          <a class="dl-btn" href="https://github.com/abzy-wtf/cyberpunk/releases/latest" target="_blank" rel="noopener">Download Release</a>
+          <a class="detail-btn" href="./ncte/">Details &amp; Install &rarr;</a>
+          <span class="dl-count" data-tag="v2.0.0"></span>
+        </div>
+      </article>
+      <article class="mod-card" data-category="vehicles" data-search="smart automatic vehicles universal automatic transmission controller with true brake-hold at 0 km/h, hill auto-hold, and neutral clutch-kick fix. true brake-hold at 0 km/h release + re-press or hold-to-reverse universal neutral clutch-kick fix">
+        <div class="card-top">
+          <span class="cat-pill">Vehicles</span>
+          <span class="ver-badge">v1.0.0</span>
+        </div>
+        <h2><a href="./smart-automatic/">Smart Automatic</a></h2>
+        <p class="summary">Universal automatic transmission controller with true brake-hold at 0 km/h, hill auto-hold, and neutral clutch-kick fix.</p>
+        <ul class="features">
+          <li>True Brake-Hold at 0 km/h</li>
+            <li>Release + re-press or hold-to-reverse</li>
+            <li>Universal Neutral clutch-kick fix</li>
+        </ul>
+        <div class="reqs"><span class="req-pill">redscript</span></div>
+        <div class="card-actions">
+          <a class="dl-btn" href="https://github.com/abzy-wtf/cyberpunk/releases/latest" target="_blank" rel="noopener">Download Release</a>
+          <a class="detail-btn" href="./smart-automatic/">Details &amp; Install &rarr;</a>
+          <span class="dl-count" data-tag="v1.0.0"></span>
+        </div>
+      </article>
+      <article class="mod-card" data-category="framework" data-search="night city context framework dependency-free redscript immersion signal bus uniting districtheat, playerreputation, appearanceprestige, physicalcondition, and financialrisk. zero-dependency pub/sub signal bus built-in adapters for dark future wannabe edgerunner they will remember equipment-ex ncte">
+        <div class="card-top">
+          <span class="cat-pill">Framework</span>
+          <span class="ver-badge">v1.0.0</span>
+        </div>
+        <h2><a href="./night-city-context/">Night City Context</a></h2>
+        <p class="summary">Dependency-free Redscript immersion signal bus uniting DistrictHeat, PlayerReputation, AppearancePrestige, PhysicalCondition, and FinancialRisk.</p>
+        <ul class="features">
+          <li>Zero-dependency pub/sub signal bus</li>
+            <li>Built-in adapters for Dark Future</li>
+            <li>Wannabe Edgerunner</li>
+            <li>They Will Remember</li>
+            <li>Equipment-Ex</li>
+            <li>NCTE</li>
+        </ul>
+        <div class="reqs"><span class="req-pill">redscript</span></div>
+        <div class="card-actions">
+          <a class="dl-btn" href="https://github.com/abzy-wtf/cyberpunk/releases/latest" target="_blank" rel="noopener">Download Release</a>
+          <a class="detail-btn" href="./night-city-context/">Details &amp; Install &rarr;</a>
+          <span class="dl-count" data-tag="v1.0.0"></span>
+        </div>
+      </article>
+      <article class="mod-card" data-category="immersion" data-search="go to bed, v immersion lightweight redscript sleep reminder with native side-feed notifications and 19-language support. native journalnotificationqueue toast 19-language localization optional mod settings">
+        <div class="card-top">
+          <span class="cat-pill">Immersion</span>
+          <span class="ver-badge">v1.0.0</span>
+        </div>
+        <h2><a href="./go-to-bed-v/">Go to Bed, V</a></h2>
+        <p class="summary">Lightweight Redscript sleep reminder with native side-feed notifications and 19-language support.</p>
+        <ul class="features">
+          <li>Native JournalNotificationQueue toast</li>
+            <li>19-language localization</li>
+            <li>Optional Mod Settings</li>
+        </ul>
+        <div class="reqs"><span class="req-pill">redscript</span></div>
+        <div class="card-actions">
+          <a class="dl-btn" href="https://github.com/abzy-wtf/cyberpunk/releases/latest" target="_blank" rel="noopener">Download Release</a>
+          <a class="detail-btn" href="./go-to-bed-v/">Details &amp; Install &rarr;</a>
+          <span class="dl-count" data-tag="v1.0.0"></span>
+        </div>
+      </article>
+    </section>
+    <section class="section-box">
+      <h3>Installation (MO2 / Vortex / Manual)</h3>
+      <p><strong>MO2 / Vortex:</strong> Download the FOMOD <code>.zip</code> from GitHub Releases and drop it straight into your mod manager's Downloads tab. The built-in FOMOD installer handles module selection automatically.</p>
+      <p><strong>Manual:</strong> Extract the module's <code>r6/</code> folder directly into your main <code>Cyberpunk 2077</code> installation directory. Standalone tools (like The Fixer) run directly with zero installation.</p>
+    </section>
+  </main>
+  <footer>
+    Hosted independently on GitHub Pages &amp; GitHub Releases. Built with The Fixer.
+  </footer>
+  <script>
+    let activeCat = 'all';
+    function setCat(btn) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.getAttribute('data-cat') || 'all';
+      filterMods();
+    }
+    function filterMods() {
+      const q = document.getElementById('searchBox').value.trim().toLowerCase();
+      document.querySelectorAll('.mod-card').forEach(el => {
+        const hay = el.getAttribute('data-search') || '';
+        const cat = el.getAttribute('data-category') || '';
+        const matchCat = activeCat === 'all' || cat === activeCat;
+        const matchQ = !q || hay.includes(q);
+        el.style.display = matchCat && matchQ ? '' : 'none';
+      });
+    }
+    (async function loadReleaseCounts() {
+      const user = "abzy-wtf";
+      const repo = "cyberpunk";
+      if (!user || !repo) return;
+      try {
+        const res = await fetch(`https://api.github.com/repos/${user}/${repo}/releases`);
+        if (!res.ok) return;
+        const releases = await res.json();
+        const counts = {};
+        for (const r of releases) {
+          let total = 0;
+          for (const a of (r.assets || [])) total += (a.download_count || 0);
+          counts[r.tag_name] = total;
+        }
+        document.querySelectorAll('.dl-count').forEach(el => {
+          const tag = el.getAttribute('data-tag');
+          if (tag && counts[tag] !== undefined) el.textContent = `${counts[tag]} downloads`;
+        });
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

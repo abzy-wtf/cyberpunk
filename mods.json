@@ -1,0 +1,105 @@
+[
+  {
+    "name": "The Fixer",
+    "slug": "the-fixer",
+    "version": "1.0.0",
+    "category": "Tool",
+    "summary": "Standalone Cyberpunk 2077 TweakXL, Redscript, and CET/Lua conflict auditor, Patch Forge, and FOMOD packager.",
+    "features": [
+      "TweakXL $instances & flat overwrite auditor",
+      "Redscript @replaceMethod / @wrapMethod / @if guard checker",
+      "CET / Lua Override & SetFlat cross-layer detector",
+      "Zero-dependency Windows .exe"
+    ],
+    "requirements": [],
+    "download_url": "",
+    "release_tag": "v1.0.0",
+    "seo_title": "",
+    "install_notes": "",
+    "faq": []
+  },
+  {
+    "name": "Night City's True Economy (NCTE)",
+    "slug": "ncte",
+    "version": "2.0.0",
+    "category": "Economy",
+    "summary": "Dynamic socioeconomic overhaul with Social Credit pricing, faction hostility markups, and optional Hardcore cyberware stress.",
+    "features": [
+      "Social Credit Tiers (0.5x to 3.0x)",
+      "Brand & Vehicle Prestige",
+      "Optional Hardcore Stress & Impact"
+    ],
+    "requirements": [
+      "redscript",
+      "TweakXL"
+    ],
+    "download_url": "",
+    "release_tag": "v2.0.0",
+    "seo_title": "",
+    "install_notes": "",
+    "faq": []
+  },
+  {
+    "name": "Smart Automatic",
+    "slug": "smart-automatic",
+    "version": "1.0.0",
+    "category": "Vehicles",
+    "summary": "Universal automatic transmission controller with true brake-hold at 0 km/h, hill auto-hold, and neutral clutch-kick fix.",
+    "features": [
+      "True Brake-Hold at 0 km/h",
+      "Release + re-press or hold-to-reverse",
+      "Universal Neutral clutch-kick fix"
+    ],
+    "requirements": [
+      "redscript"
+    ],
+    "download_url": "",
+    "release_tag": "v1.0.0",
+    "seo_title": "",
+    "install_notes": "",
+    "faq": []
+  },
+  {
+    "name": "Night City Context",
+    "slug": "night-city-context",
+    "version": "1.0.0",
+    "category": "Framework",
+    "summary": "Dependency-free Redscript immersion signal bus uniting DistrictHeat, PlayerReputation, AppearancePrestige, PhysicalCondition, and FinancialRisk.",
+    "features": [
+      "Zero-dependency pub/sub signal bus",
+      "Built-in adapters for Dark Future",
+      "Wannabe Edgerunner",
+      "They Will Remember",
+      "Equipment-Ex",
+      "NCTE"
+    ],
+    "requirements": [
+      "redscript"
+    ],
+    "download_url": "",
+    "release_tag": "v1.0.0",
+    "seo_title": "",
+    "install_notes": "",
+    "faq": []
+  },
+  {
+    "name": "Go to Bed, V",
+    "slug": "go-to-bed-v",
+    "version": "1.0.0",
+    "category": "Immersion",
+    "summary": "Lightweight Redscript sleep reminder with native side-feed notifications and 19-language support.",
+    "features": [
+      "Native JournalNotificationQueue toast",
+      "19-language localization",
+      "Optional Mod Settings"
+    ],
+    "requirements": [
+      "redscript"
+    ],
+    "download_url": "",
+    "release_tag": "v1.0.0",
+    "seo_title": "",
+    "install_notes": "",
+    "faq": []
+  }
+]

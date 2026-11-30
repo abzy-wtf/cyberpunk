@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Go to Bed, V — Cyberpunk 2077 Immersion | abzy-wtf</title>
+  <meta name="description" content="Lightweight Redscript sleep reminder with native side-feed notifications and 19-language support." />
+  <link rel="canonical" href="https://abzy-wtf.github.io/cyberpunk/go-to-bed-v/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Go to Bed, V — Cyberpunk 2077 Immersion | abzy-wtf" />
+  <meta property="og:description" content="Lightweight Redscript sleep reminder with native side-feed notifications and 19-language support." />
+  <meta property="og:url" content="https://abzy-wtf.github.io/cyberpunk/go-to-bed-v/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Go to Bed, V — Cyberpunk 2077 Immersion | abzy-wtf" />
+  <meta name="twitter:description" content="Lightweight Redscript sleep reminder with native side-feed notifications and 19-language support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "applicationCategory": "GameApplication",
+      "author": {
+        "@type": "Person",
+        "name": "abzy-wtf"
+      },
+      "description": "Lightweight Redscript sleep reminder with native side-feed notifications and 19-language support.",
+      "downloadUrl": "https://github.com/abzy-wtf/cyberpunk/releases/latest",
+      "name": "Go to Bed, V",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "operatingSystem": "Windows",
+      "softwareVersion": "1.0.0",
+      "url": "https://abzy-wtf.github.io/cyberpunk/go-to-bed-v/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "item": "https://abzy-wtf.github.io/",
+          "name": "abzy-wtf",
+          "position": 1
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://abzy-wtf.github.io/cyberpunk/",
+          "name": "Cyberpunk 2077 Mods & Tools",
+          "position": 2
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://abzy-wtf.github.io/cyberpunk/go-to-bed-v/",
+          "name": "Go to Bed, V",
+          "position": 3
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download the Go to Bed, V archive from GitHub Releases and drop it into Mod Organizer 2 or Vortex (FOMOD supported), or extract the r6/ folder directly into your Cyberpunk 2077 root directory."
+          },
+          "name": "How do I install Go to Bed, V for Cyberpunk 2077?"
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Go to Bed, V requires: redscript. Hosted directly on GitHub Releases with zero third-party account gates."
+          },
+          "name": "What does Go to Bed, V require?"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --panel: #160b0f;
+      --panel-2: #1f0e14;
+      --border: rgba(243, 61, 75, 0.36);
+      --red: #f33d4b;
+      --yellow: #fcee0a;
+      --cyan: #4df3ff;
+      --text: #f2e8eb;
+      --muted: #a49399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Rajdhani", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(243, 61, 75, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 90%, rgba(77, 243, 255, 0.08), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    a { color: var(--cyan); }
+    header {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 34px 24px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .nav-row a { text-decoration: none; color: var(--muted); }
+    .nav-row a:hover { color: var(--cyan); }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      color: var(--cyan);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid rgba(77, 243, 255, 0.4);
+      background: rgba(77, 243, 255, 0.08);
+      padding: 2px 9px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-family: "Orbitron", system-ui, sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--yellow);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .tagline { color: var(--muted); max-width: 740px; margin: 0 0 18px; font-size: 17px; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      cursor: pointer;
+      font-family: "Rajdhani", sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .pill:hover { color: var(--text); border-color: var(--cyan); }
+    .pill.active { background: rgba(77, 243, 255, 0.12); color: var(--cyan); border-color: var(--cyan); }
+    input[type="search"] {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      min-width: 250px;
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+    main { max-width: 1140px; margin: 0 auto; padding: 28px 24px 64px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+    }
+    .mod-card {
+      background: linear-gradient(160deg, var(--panel-2) 0%, var(--panel) 100%);
+      border: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .mod-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .cat-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      background: rgba(77, 243, 255, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(77, 243, 255, 0.35);
+      text-transform: uppercase;
+    }
+    .ver-badge { font-family: var(--mono); font-size: 12px; color: var(--yellow); }
+    .mod-card h2 { margin: 0; font-size: 22px; font-weight: 600; }
+    .mod-card h2 a { color: #ffffff; text-decoration: none; }
+    .mod-card h2 a:hover { color: var(--yellow); }
+    .summary { margin: 0; color: var(--muted); font-size: 15px; }
+    .features { margin: 0; padding-left: 18px; font-size: 14px; color: #dfd4d7; }
+    .reqs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+    .req-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .card-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 8px; }
+    .dl-btn {
+      background: var(--red);
+      color: #090608;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+    }
+    .dl-btn:hover { background: var(--yellow); }
+    .detail-btn {
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 7px 10px;
+      border: 1px solid rgba(77, 243, 255, 0.35);
+    }
+    .detail-btn:hover { background: rgba(77, 243, 255, 0.1); }
+    .dl-count { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: auto; }
+    .section-box {
+      margin-top: 28px;
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+    }
+    .section-box h2, .section-box h3 {
+      margin-top: 0;
+      font-family: "Orbitron", system-ui, sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+    .faq-item { border-top: 1px solid rgba(243, 61, 75, 0.18); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: none; }
+    .faq-q { font-weight: 600; color: #ffffff; margin-bottom: 4px; }
+    .faq-a { color: var(--muted); margin: 0; }
+    .cross-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    footer {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-row">
+      <span><a href="/">abzy-wtf</a> / <a href="../">Cyberpunk 2077 Mods &amp; Tools</a> / go-to-bed-v</span>
+      <a href="../">&larr; All Cyberpunk Mods &amp; Tools</a>
+    </div>
+    <span class="eyebrow">Immersion // v1.0.0</span>
+    <h1>Go to Bed, V</h1>
+    <p class="tagline">Lightweight Redscript sleep reminder with native side-feed notifications and 19-language support.</p>
+    <div class="card-actions">
+      <a class="dl-btn" href="https://github.com/abzy-wtf/cyberpunk/releases/latest" target="_blank" rel="noopener">Download Release</a>
+      <span class="dl-count" data-tag="v1.0.0"></span>
+    </div>
+  </header>
+  <main>
+    <section class="section-box">
+      <h2>Features</h2>
+      <ul class="features">
+        <li>Native JournalNotificationQueue toast</li>
+        <li>19-language localization</li>
+        <li>Optional Mod Settings</li>
+      </ul>
+    </section>
+
+    <section class="section-box">
+      <h2>Requirements</h2>
+      <div class="reqs"><span class="req-pill">redscript</span></div>
+    </section>
+
+    <section class="section-box">
+      <h2>Installation &amp; Compatibility</h2>
+      <p><strong>MO2 / Vortex:</strong> Download the FOMOD <code>.zip</code> from GitHub Releases and drop it into your mod manager's Downloads tab.</p><p><strong>Manual:</strong> Extract the <code>r6/</code> folder directly into your main <code>Cyberpunk 2077</code> directory.</p>
+    </section>
+
+    <section class="section-box">
+      <h2>FAQ</h2>
+      <div class="faq-item"><div class="faq-q">How do I install Go to Bed, V for Cyberpunk 2077?</div><p class="faq-a">Download the Go to Bed, V archive from GitHub Releases and drop it into Mod Organizer 2 or Vortex (FOMOD supported), or extract the r6/ folder directly into your Cyberpunk 2077 root directory.</p></div>
+      <div class="faq-item"><div class="faq-q">What does Go to Bed, V require?</div><p class="faq-a">Go to Bed, V requires: redscript. Hosted directly on GitHub Releases with zero third-party account gates.</p></div>
+    </section>
+
+    <section class="section-box">
+      <h2>More Cyberpunk Mods &amp; Tools</h2>
+      <div class="cross-links"><a class="detail-btn" href="../the-fixer/">The Fixer</a> <a class="detail-btn" href="../ncte/">Night City&#39;s True Economy (NCTE)</a> <a class="detail-btn" href="../smart-automatic/">Smart Automatic</a> <a class="detail-btn" href="../night-city-context/">Night City Context</a></div>
+    </section>
+  </main>
+  <footer>
+    Hosted independently on GitHub Pages &amp; GitHub Releases. Built with The Fixer.
+  </footer>
+</body>
+</html>
