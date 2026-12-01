@@ -42,7 +42,7 @@
   {
     "name": "Smart Automatic",
     "slug": "smart-automatic",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Vehicles",
     "summary": "Universal automatic transmission controller with true brake-hold at 0 km/h, hill auto-hold, and neutral clutch-kick fix.",
     "features": [
